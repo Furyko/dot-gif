@@ -6,7 +6,7 @@ const Navbar = () => {
         <>
             <header>
                 <nav className="bg-white flex justify-around">
-                    <div class="logo">
+                    <div className="logo">
                         <img src="" alt=""/>
                     </div>
                     <ul>

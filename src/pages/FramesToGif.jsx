@@ -25,12 +25,17 @@ const FramesToGif = () => {
         if (!files || files.length === 0) return;
 
         const imagenesArray = Array.from(files);
-        setImagenes(imagenesArray);
+        setImagenes([...imagenes, ...imagenesArray]);
+        console.log([...imagenes, ...imagenesArray], imagenesArray, imagenes, files)
 
         // Agregar imagenes para previsualizar
-        const img = URL.createObjectURL(imagenesArray[0]);
-        console.log("asd",[...previewImages, img])
-        setPreviewImages([...previewImages, img])
+        let previewImagesList = [...previewImages]
+        imagenesArray.forEach((image) => {
+            const img = URL.createObjectURL(image);
+            previewImagesList = [...previewImagesList, img]
+        })
+        console.log("previewImagesList",previewImagesList)
+        setPreviewImages(previewImagesList)
 
         // Función para cargar imágenes y agregarlas al objeto GIF
         async function cargarImagenesYAgregarAGif() {
