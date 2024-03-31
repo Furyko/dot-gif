@@ -7,6 +7,10 @@ const FramesToGif = () => {
     const [previewImages, setPreviewImages] = useState([]);
     const [imagenes, setImagenes] = useState([]);
     const [gifURL, setGifURL] = useState('');
+    const [delay, setDelay] = useState(1000);
+    const [hSize, setHSize] = useState(200);
+    const [vSize, setVSize] = useState(200);
+    const [fileName, setFileName] = useState('gif-dot-handler-anim.gif');
 
     // Crear un nuevo objeto GIF
     const workerBlob = new Blob([GifWorker], {
@@ -24,8 +28,8 @@ const FramesToGif = () => {
         async function cargarImagenesYAgregarAGif() {
             for (const file of imagenes) {
                 const imagen = await cargarImagen(file);
-                const imagenRedimensionada = redimensionarImagen(imagen, 200, 200);
-                gif.addFrame(imagenRedimensionada, { delay: 1000 });
+                const imagenRedimensionada = redimensionarImagen(imagen, hSize, vSize);
+                gif.addFrame(imagenRedimensionada, { delay: delay });
             }
 
             gif.on('finished', function(blob) {
@@ -37,7 +41,7 @@ const FramesToGif = () => {
         }
 
         if (imagenes.length > 0) cargarImagenesYAgregarAGif();
-    }, [imagenes])
+    }, [imagenes, delay, hSize, vSize])
 
     // Función para manejar la carga de archivos de imagen
     function handleImageUpload(event) {
@@ -84,6 +88,26 @@ const FramesToGif = () => {
         });
     }
 
+    const updateDelay = (e) => {
+        const value = e.target.value
+        setDelay(value)
+    }
+
+    const updateHSize = (e) => {
+        const value = e.target.value
+        setHSize(value)
+    }
+
+    const updateVSize = (e) => {
+        const value = e.target.value
+        setVSize(value)
+    }
+
+    const updateFileName = (e) => {
+        const value = e.target.value
+        setFileName(value)
+    }
+
     return (
         <>
             <h1 className="text-3xl font-bold underline">
@@ -102,9 +126,15 @@ const FramesToGif = () => {
             <input type="file" multiple onChange={ handleImageUpload } />
             { gifURL && <img src={ gifURL } className="gif-preview" alt="GIF resultante" /> }
             { gifURL && (
-                <a href={ gifURL } download="mi_animacion.gif">
-                    Descargar GIF
-                </a>
+                <>
+                    <input type="number" placeholder="Delay" onChange={updateDelay}/>
+                    <input type="number" placeholder="Alto" onChange={updateVSize}/>
+                    <input type="number" placeholder="Ancho" onChange={updateHSize}/>
+                    <input type="text" placeholder="Nombre del archivo" onChange={updateFileName}/>
+                    <a href={ gifURL } download={fileName}>
+                        Descargar GIF
+                    </a>
+                </>
             )}
         </>
     )
