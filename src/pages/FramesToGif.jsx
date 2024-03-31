@@ -124,18 +124,22 @@ const FramesToGif = () => {
                 </div>
             }
             <input type="file" multiple onChange={ handleImageUpload } />
-            { gifURL && <img src={ gifURL } className="gif-preview" alt="GIF resultante" /> }
-            { gifURL && (
-                <>
-                    <input type="number" placeholder="Delay" onChange={updateDelay}/>
-                    <input type="number" placeholder="Alto" onChange={updateVSize}/>
-                    <input type="number" placeholder="Ancho" onChange={updateHSize}/>
-                    <input type="text" placeholder="Nombre del archivo" onChange={updateFileName}/>
-                    <a href={ gifURL } download={fileName}>
-                        Descargar GIF
-                    </a>
-                </>
-            )}
+            { gifURL && 
+                <div style={{display:"flex", justifyContent: "center"}}>
+                    <div style={{flexDirection:"column"}}>
+                        <img src={ gifURL } className="gif-preview" alt="GIF resultante" />
+                    </div>
+                    <div style={{display:"flex",flexDirection:"column"}}>
+                        <input type="number" placeholder="Delay" onChange={updateDelay}/>
+                        <input type="number" placeholder="Alto" onChange={updateVSize}/>
+                        <input type="number" placeholder="Ancho" onChange={updateHSize}/>
+                        <input type="text" placeholder="Nombre del archivo" onChange={updateFileName}/>
+                        <a href={ gifURL } download={(fileName != '' ? fileName : 'gif-dot-handler-anim.gif')}>
+                            Descargar GIF
+                        </a>
+                    </div>
+                </div> 
+            }
         </>
     )
 }
