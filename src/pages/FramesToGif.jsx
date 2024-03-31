@@ -1,7 +1,7 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import GIF from 'gif.js';
-import './FramesToGif.css'
 import GifWorker from '../utilities/gif.worker.js';
+import './FramesToGif.css'
 
 const FramesToGif = () => {
     const [previewImages, setPreviewImages] = useState([]);
@@ -19,6 +19,26 @@ const FramesToGif = () => {
         quality: 10
     });
 
+    useEffect(() => {
+        // Función para cargar imágenes y agregarlas al objeto GIF
+        async function cargarImagenesYAgregarAGif() {
+            for (const file of imagenes) {
+                const imagen = await cargarImagen(file);
+                const imagenRedimensionada = redimensionarImagen(imagen, 200, 200);
+                gif.addFrame(imagenRedimensionada, { delay: 1000 });
+            }
+
+            gif.on('finished', function(blob) {
+                const url = URL.createObjectURL(blob);
+                setGifURL(url);
+            });
+
+            gif.render();
+        }
+
+        if (imagenes.length > 0) cargarImagenesYAgregarAGif();
+    }, [imagenes])
+
     // Función para manejar la carga de archivos de imagen
     function handleImageUpload(event) {
         const files = event.target.files;
@@ -26,7 +46,6 @@ const FramesToGif = () => {
 
         const imagenesArray = Array.from(files);
         setImagenes([...imagenes, ...imagenesArray]);
-        console.log([...imagenes, ...imagenesArray], imagenesArray, imagenes, files)
 
         // Agregar imagenes para previsualizar
         let previewImagesList = [...previewImages]
@@ -34,27 +53,17 @@ const FramesToGif = () => {
             const img = URL.createObjectURL(image);
             previewImagesList = [...previewImagesList, img]
         })
-        console.log("previewImagesList",previewImagesList)
         setPreviewImages(previewImagesList)
+    }
 
-        // Función para cargar imágenes y agregarlas al objeto GIF
-        async function cargarImagenesYAgregarAGif() {
-            for (const file of imagenesArray) {
-                const imagen = await cargarImagen(file);
-                gif.addFrame(imagen, { delay: 200 });
-            }
-
-            // Renderizar el GIF
-            gif.on('finished', function(blob) {
-                const url = URL.createObjectURL(blob);
-                setGifURL(url);
-            });
-
-            // Iniciar la generación del GIF
-            gif.render();
-        }
-
-        cargarImagenesYAgregarAGif();
+    // Función para redimensionar una imagen
+    function redimensionarImagen(imagen, nuevoAncho, nuevoAlto) {
+        const canvas = document.createElement('canvas');
+        canvas.width = nuevoAncho;
+        canvas.height = nuevoAlto;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(imagen, 0, 0, nuevoAncho, nuevoAlto);
+        return canvas;
     }
 
     // Función para cargar una imagen desde un archivo
@@ -91,7 +100,7 @@ const FramesToGif = () => {
                 </div>
             }
             <input type="file" multiple onChange={ handleImageUpload } />
-            { gifURL && <img src={ gifURL } alt="GIF resultante" /> }
+            { gifURL && <img src={ gifURL } className="gif-preview" alt="GIF resultante" /> }
             { gifURL && (
                 <a href={ gifURL } download="mi_animacion.gif">
                     Descargar GIF
