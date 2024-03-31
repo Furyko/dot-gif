@@ -10,7 +10,7 @@ const FramesToGif = () => {
     const [delay, setDelay] = useState(1000);
     const [hSize, setHSize] = useState(400);
     const [vSize, setVSize] = useState(400);
-    const [fileName, setFileName] = useState('gif-dot-handler-anim.gif');
+    const [fileName, setFileName] = useState('gif-dot-handler-anim');
 
     // Crear un nuevo objeto GIF
     const workerBlob = new Blob([GifWorker], {
@@ -116,6 +116,8 @@ const FramesToGif = () => {
 
         setImagenes(newImagesArray)
         setPreviewImages(newPreviewArray)
+
+        if (!newImagesArray.length > 0) setGifURL(undefined)
     }
 
     return (
@@ -149,7 +151,7 @@ const FramesToGif = () => {
                         <input type="number" placeholder="Alto" value={vSize} onChange={updateVSize}/>
                         <input type="number" placeholder="Ancho" value={hSize} onChange={updateHSize}/>
                         <input type="text" placeholder="Nombre del archivo" value={fileName} onChange={updateFileName}/>
-                        <a href={ gifURL } download={(fileName != '' ? fileName : 'gif-dot-handler-anim.gif')}>
+                        <a href={ gifURL } download={(fileName != '' ? fileName : 'gif-dot-handler-anim')}>
                             Descargar GIF
                         </a>
                     </div>
