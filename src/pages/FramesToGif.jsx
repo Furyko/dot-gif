@@ -8,8 +8,8 @@ const FramesToGif = () => {
     const [imagenes, setImagenes] = useState([]);
     const [gifURL, setGifURL] = useState('');
     const [delay, setDelay] = useState(1000);
-    const [hSize, setHSize] = useState(200);
-    const [vSize, setVSize] = useState(200);
+    const [hSize, setHSize] = useState(400);
+    const [vSize, setVSize] = useState(400);
     const [fileName, setFileName] = useState('gif-dot-handler-anim.gif');
 
     // Crear un nuevo objeto GIF
@@ -108,6 +108,16 @@ const FramesToGif = () => {
         setFileName(value)
     }
 
+    const deleteFile = (key) => {
+        console.log(key, imagenes[key])
+
+        const newImagesArray = imagenes.filter((img, index) => index != key)
+        const newPreviewArray = previewImages.filter((img, index) => index != key)
+
+        setImagenes(newImagesArray)
+        setPreviewImages(newPreviewArray)
+    }
+
     return (
         <>
             <h1 className="text-3xl font-bold underline">
@@ -115,10 +125,15 @@ const FramesToGif = () => {
             </h1>
             {
                 previewImages &&
-                <div className="imgs-preview-container">
+                <div>
                     <ul>
                         <li className="imgs-preview-li">
-                            { previewImages.map((img, key) => <img className="imgs-preview" src={img} key={key}/>) }
+                            { previewImages.map((img, key) => 
+                                <div className="imgs-preview-container">
+                                    <img className="imgs-preview" src={img} key={key}/>
+                                    <button className="btn btn-danger" onClick={() => deleteFile(key)}>X</button>
+                                </div>
+                            )}
                         </li>
                     </ul>
                 </div>
@@ -130,10 +145,10 @@ const FramesToGif = () => {
                         <img src={ gifURL } className="gif-preview" alt="GIF resultante" />
                     </div>
                     <div style={{display:"flex",flexDirection:"column"}}>
-                        <input type="number" placeholder="Delay" onChange={updateDelay}/>
-                        <input type="number" placeholder="Alto" onChange={updateVSize}/>
-                        <input type="number" placeholder="Ancho" onChange={updateHSize}/>
-                        <input type="text" placeholder="Nombre del archivo" onChange={updateFileName}/>
+                        <input type="number" placeholder="Delay" value={delay} onChange={updateDelay}/>
+                        <input type="number" placeholder="Alto" value={vSize} onChange={updateVSize}/>
+                        <input type="number" placeholder="Ancho" value={hSize} onChange={updateHSize}/>
+                        <input type="text" placeholder="Nombre del archivo" value={fileName} onChange={updateFileName}/>
                         <a href={ gifURL } download={(fileName != '' ? fileName : 'gif-dot-handler-anim.gif')}>
                             Descargar GIF
                         </a>
