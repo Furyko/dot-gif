@@ -43,33 +43,6 @@ const FramesToGif = () => {
         if (imagenes.length > 0) cargarImagenesYAgregarAGif();
     }, [imagenes, delay, hSize, vSize])
 
-    // Función para manejar la carga de archivos de imagen
-    function handleImageUpload(event) {
-        const files = event.target.files;
-        if (!files || files.length === 0) return;
-
-        const imagenesArray = Array.from(files);
-        setImagenes([...imagenes, ...imagenesArray]);
-
-        // Agregar imagenes para previsualizar
-        let previewImagesList = [...previewImages]
-        imagenesArray.forEach((image) => {
-            const img = URL.createObjectURL(image);
-            previewImagesList = [...previewImagesList, img]
-        })
-        setPreviewImages(previewImagesList)
-    }
-
-    // Función para redimensionar una imagen
-    function redimensionarImagen(imagen, nuevoAncho, nuevoAlto) {
-        const canvas = document.createElement('canvas');
-        canvas.width = nuevoAncho;
-        canvas.height = nuevoAlto;
-        const ctx = canvas.getContext('2d');
-        ctx.drawImage(imagen, 0, 0, nuevoAncho, nuevoAlto);
-        return canvas;
-    }
-
     // Función para cargar una imagen desde un archivo
     function cargarImagen(file) {
         return new Promise((resolve, reject) => {
@@ -86,6 +59,33 @@ const FramesToGif = () => {
             };
             reader.readAsDataURL(file);
         });
+    }
+
+    // Función para redimensionar una imagen
+    function redimensionarImagen(imagen, nuevoAncho, nuevoAlto) {
+        const canvas = document.createElement('canvas');
+        canvas.width = nuevoAncho;
+        canvas.height = nuevoAlto;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(imagen, 0, 0, nuevoAncho, nuevoAlto);
+        return canvas;
+    }
+
+    // Función para manejar la carga de archivos de imagen
+    function handleImageUpload(event) {
+        const files = event.target.files;
+        if (!files || files.length === 0) return;
+
+        const imagenesArray = Array.from(files);
+        setImagenes([...imagenes, ...imagenesArray]);
+
+        // Agregar imagenes para previsualizar
+        let previewImagesList = [...previewImages]
+        imagenesArray.forEach((image) => {
+            const img = URL.createObjectURL(image);
+            previewImagesList = [...previewImagesList, img]
+        })
+        setPreviewImages(previewImagesList)
     }
 
     const updateDelay = (e) => {
@@ -120,6 +120,42 @@ const FramesToGif = () => {
         if (!newImagesArray.length > 0) setGifURL(undefined)
     }
 
+    const moveToLeft = (key) => {
+        if (key <= 0) return
+        const objectivePosition = key - 1
+        console.log(`Se moverá a la posicion ${objectivePosition}`)
+        moveArrayElement(key, key-1)
+    }
+
+    const moveToRight = (key) => {
+        if (key >= imagenes.length - 1) return
+        console.log(`Se moverá a la posicion ${key + 1}`)
+        moveArrayElement(key, key+1)
+    }
+
+    function moveArrayElement(oldIndex, newIndex) {
+        if (newIndex >= previewImages.length) {
+            var k = newIndex - previewImages.length + 1;
+            while (k--) {
+                previewImages.push(undefined);
+            }
+        }
+        previewImages.splice(newIndex, 0, previewImages.splice(oldIndex, 1)[0]);
+        setPreviewImages(previewImages)
+
+        const imagenesCopy = [...imagenes]
+        console.log("imagenesCopy",imagenesCopy)
+
+        if (newIndex >= imagenesCopy.length) {
+            var k = newIndex - imagenesCopy.length + 1;
+            while (k--) {
+                imagenesCopy.push(undefined);
+            }
+        }
+        imagenesCopy.splice(newIndex, 0, imagenesCopy.splice(oldIndex, 1)[0]);
+        setImagenes(imagenesCopy)
+    };
+
     return (
         <>
             <h1 className="text-3xl font-bold underline">
@@ -131,9 +167,13 @@ const FramesToGif = () => {
                     <ul>
                         <li className="imgs-preview-li">
                             { previewImages.map((img, key) => 
-                                <div className="imgs-preview-container">
-                                    <img className="imgs-preview" src={img} key={key}/>
-                                    <button className="btn btn-danger" onClick={() => deleteFile(key)}>X</button>
+                                <div className="imgs-preview-container" key={key}>
+                                    <img className="imgs-preview" src={img}/>
+                                    <div style={{display:"flex", justifyContent:"center"}}>
+                                        <button className="btn btn-danger" onClick={() => moveToLeft(key)}>{'<'}</button>
+                                        <button className="btn btn-danger" onClick={() => deleteFile(key)}>X</button>
+                                        <button className="btn btn-danger" onClick={() => moveToRight(key)}>{'>'}</button>
+                                    </div>
                                 </div>
                             )}
                         </li>
