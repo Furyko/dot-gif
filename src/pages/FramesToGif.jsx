@@ -35,6 +35,7 @@ const FramesToGif = () => {
             gif.on('finished', function(blob) {
                 const url = URL.createObjectURL(blob);
                 setGifURL(url);
+                console.log("Cargado!")
             });
 
             gif.render();
