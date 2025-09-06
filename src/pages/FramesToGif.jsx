@@ -166,14 +166,14 @@ const FramesToGif = () => {
                 previewImages &&
                 <div>
                     <ul>
-                        <li className="imgs-preview-li">
+                        <li className="flex justify-center">
                             { previewImages.map((img, key) => 
-                                <div className="imgs-preview-container" key={key}>
-                                    <img className="imgs-preview" src={img}/>
-                                    <div style={{display:"flex", justifyContent:"center"}}>
-                                        <button className="btn btn-danger" onClick={() => moveToLeft(key)}>{'<'}</button>
-                                        <button className="btn btn-danger" onClick={() => deleteFile(key)}>X</button>
-                                        <button className="btn btn-danger" onClick={() => moveToRight(key)}>{'>'}</button>
+                                <div className="overflow-hidden" key={key}>
+                                    <img className="h-60 p-2" src={img}/>
+                                    <div className="flex justify-center">
+                                        <button className="text-white bg-gray-800 hover:bg-gray-900 focus:outline-none focus:ring-4 focus:ring-gray-300 font-medium rounded-lg text-sm px-5 py-2.5 me-2 mb-2 dark:bg-gray-800 dark:hover:bg-gray-700 dark:focus:ring-gray-700 dark:border-gray-700" onClick={() => moveToLeft(key)}>{'<'}</button>
+                                        <button className="text-white bg-gray-800 hover:bg-gray-900 focus:outline-none focus:ring-4 focus:ring-gray-300 font-medium rounded-lg text-sm px-5 py-2.5 me-2 mb-2 dark:bg-gray-800 dark:hover:bg-gray-700 dark:focus:ring-gray-700 dark:border-gray-700" onClick={() => deleteFile(key)}>X</button>
+                                        <button className="rounded-lg border-2 border-transparent py-2.5 px-5 text-base font-medium bg-neutral-900 cursor-pointer transition " onClick={() => moveToRight(key)}>{'>'}</button>
                                     </div>
                                 </div>
                             )}

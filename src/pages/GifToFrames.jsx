@@ -1,8 +1,10 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { GifReader } from 'omggif';
 
 const GifToFrames = () => {
-    const [frames, setFrames] = useState([]);
+    const [ frames, setFrames ] = useState([]);
+    const [ gifUrl, setGifUrl ] = useState(undefined);
+    const [ isPreviewAnimated, setIsPreviewAnimated ] = useState(false);
 
     const loadGifFrameList = async (file) => {
         const blob = new Blob([file], { type: 'image/gif' });
@@ -23,6 +25,16 @@ const GifToFrames = () => {
         });
     }
 
+    const createGifUrl = async (file) => {
+        const reader = new FileReader()
+
+        reader.onload = () => {
+            setGifUrl(reader.result)
+        }
+
+        reader.readAsDataURL(file)
+    }
+
     const imageDataToDataURL = (imageData) => {
         const canvas = document.createElement('canvas');
         const context = canvas.getContext('2d');
@@ -38,6 +50,9 @@ const GifToFrames = () => {
     
         const gifFrames = await loadGifFrameList(file);
         setFrames(gifFrames)
+
+        console.log(file)
+        createGifUrl(file);
     };
     
 
@@ -48,10 +63,23 @@ const GifToFrames = () => {
             </h1>
             <h1>Extract Frames from GIF</h1>
             <input type="file" accept=".gif" onChange={handleGifUpload} />
-            <div className="flex">
-                {frames && frames.map((frame, index) => (
-                    <img className="m-2 h-96" key={index} src={`${frame}`} alt={`Frame ${index + 1}`} />
-                ))}
+            <div className="flex justify-center">
+                { gifUrl &&
+                    <div className="flex" style={{ flexDirection:'column' }}>
+                        <img className="h-96" src={(isPreviewAnimated ? gifUrl : frames[0])}/>
+                        <input type="checkbox" onChange={() => setIsPreviewAnimated(!isPreviewAnimated)}/>
+                    </div>
+                }
+                { frames.length > 0 &&
+                    <div  className="flex" style={{ flexDirection:'column' }}>
+                        <div className="flex" style={{ flexWrap:'wrap', overflow:'scroll', width:'38rem', height:'30rem' }}>
+                            { frames.map((frame, index) => (
+                                <img className="m-2" key={index} src={`${frame}`} alt={`Frame ${index + 1}`} style={{ width:'10rem' }} />
+                            ))}
+                        </div>
+                        <button>Descargar todo (en proceso)</button>
+                    </div>
+                }
             </div>
         </div>
     );
