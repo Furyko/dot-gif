@@ -1,0 +1,116 @@
+
+.not-found-page {
+    width: 100%;
+    min-height: calc(100vh - 160px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 50px 20px;
+}
+
+.not-found-content {
+    max-width: 550px;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+}
+
+.not-found-illustration {
+    width: 240px;
+    height: 170px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.not-found-circle {
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background: #f0ebff;
+}
+
+.not-found-number {
+    position: relative;
+    z-index: 1;
+    font-family: 'Manrope', sans-serif;
+    font-size: 75px;
+    font-weight: 800;
+    letter-spacing: -6px;
+    color: #7856d9;
+}
+
+.not-found-floating {
+    position: absolute;
+    right: 15px;
+    top: 10px;
+    width: 43px;
+    height: 43px;
+    border-radius: 13px;
+    background: white;
+    box-shadow: 0 8px 25px rgba(43, 35, 67, .1);
+    color: #7856d9;
+    display: grid;
+    place-items: center;
+    font-size: 25px;
+    font-weight: 800;
+    transform: rotate(12deg);
+}
+
+.not-found-content .editor-eyebrow {
+    margin-bottom: 13px;
+}
+
+.not-found-content h1 {
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(25px, 4vw, 34px);
+    font-weight: 800;
+    letter-spacing: -1.3px;
+    line-height: 1.3;
+    color: #292633;
+}
+
+.not-found-content > p {
+    max-width: 420px;
+    color: #85818f;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-top: 14px;
+}
+
+.not-found-button {
+    margin-top: 28px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 14px 23px;
+    background: #7856d9;
+    border-radius: 9px;
+    color: white;
+    font-size: 13px;
+    font-weight: 700;
+    transition: .2s;
+}
+
+.not-found-button:hover {
+    background: #6240c2;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(120, 86, 217, .2);
+}
+
+.not-found-button span {
+    font-size: 18px;
+}
+
+.not-found-footer {
+    margin-top: 65px;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    font-weight: 800;
+    color: #c0bbc8;
+}
