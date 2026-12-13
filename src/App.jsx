@@ -29,7 +29,7 @@ function App() {
       </main>
 
       <footer className="footer">
-        <p>© 2026 DotGif. Herramientas para tus GIFs por <a href="https://julian-palavecino.netlify.app" target="_blank" rel="noopener noreferrer">Julián Palavecino</a></p>
+        <p>© 2026 DotGiffy. Herramientas para tus GIFs por <a href="https://julian-palavecino.netlify.app" target="_blank" rel="noopener noreferrer">Julián Palavecino</a></p>
       </footer>
     </BrowserRouter>
   );
