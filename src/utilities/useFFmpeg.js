@@ -1,54 +1,88 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { FFmpeg } from '@ffmpeg/ffmpeg';
 import { toBlobURL } from '@ffmpeg/util';
 
-const CORE_URL = 'https://unpkg.com/@ffmpeg/core@0.12.6/dist/umd';
+let ffmpegInstance = null;
+let loadPromise = null;
+
+const loadFFmpeg = async () => {
+    if (ffmpegInstance) {
+        return ffmpegInstance;
+    }
+
+    if (loadPromise) {
+        return loadPromise;
+    }
+
+    loadPromise = (async () => {
+        const ffmpeg = new FFmpeg();
+
+        const base = `${import.meta.env.BASE_URL}ffmpeg/`;
+
+        console.log('[FFmpeg] Cargando archivos locales...');
+
+        const coreURL = await toBlobURL(
+            `${base}ffmpeg-core.js`,
+            'text/javascript'
+        );
+
+        const wasmURL = await toBlobURL(
+            `${base}ffmpeg-core.wasm`,
+            'application/wasm'
+        );
+
+        console.log('[FFmpeg] Inicializando WebAssembly...');
+
+        await ffmpeg.load({
+            coreURL,
+            wasmURL
+        });
+
+        ffmpegInstance = ffmpeg;
+
+        console.log('[FFmpeg] Motor listo.');
+
+        return ffmpeg;
+    })();
+
+    try {
+        return await loadPromise;
+    } catch (error) {
+        loadPromise = null;
+        ffmpegInstance = null;
+
+        console.error('[FFmpeg] Error:', error);
+
+        throw error;
+    }
+};
 
 export const useFFmpeg = () => {
-    const ffmpegRef = useRef(null);
-
-    const [ready, setReady] = useState(false);
-    const [loading, setLoading] = useState(true);
+    const [ffmpeg, setFFmpeg] = useState(ffmpegInstance);
+    const [ready, setReady] = useState(!!ffmpegInstance);
+    const [loading, setLoading] = useState(!ffmpegInstance);
     const [error, setError] = useState('');
 
     useEffect(() => {
         let mounted = true;
 
-        const load = async () => {
-            try {
-                const ffmpeg = new FFmpeg();
-                ffmpegRef.current = ffmpeg;
+        loadFFmpeg()
+            .then(engine => {
+                if (!mounted) return;
 
-                await ffmpeg.load({
-                    coreURL: await toBlobURL(
-                        `${CORE_URL}/ffmpeg-core.js`,
-                        'text/javascript'
-                    ),
-                    wasmURL: await toBlobURL(
-                        `${CORE_URL}/ffmpeg-core.wasm`,
-                        'application/wasm'
-                    )
-                });
+                setFFmpeg(engine);
+                setReady(true);
+            })
+            .catch(err => {
+                if (!mounted) return;
 
-                if (mounted) {
-                    setReady(true);
-                }
-            } catch (err) {
-                console.error('Error loading FFmpeg:', err);
-
-                if (mounted) {
-                    setError(
-                        'No se pudo cargar el motor de conversión. Comprueba tu conexión e intenta nuevamente.'
-                    );
-                }
-            } finally {
+                setError(err.message || 'Error al cargar FFmpeg.');
+            })
+            .finally(() => {
                 if (mounted) {
                     setLoading(false);
                 }
-            }
-        };
-
-        load();
+            });
 
         return () => {
             mounted = false;
@@ -56,7 +90,7 @@ export const useFFmpeg = () => {
     }, []);
 
     return {
-        ffmpeg: ffmpegRef,
+        ffmpeg: { current: ffmpeg },
         ready,
         loading,
         error
