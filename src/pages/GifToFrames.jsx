@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { GifReader } from 'omggif';
 import './GifToFrames.css';
 import Dropzone from '../components/Dropzone';
+import JSZip from 'jszip';
 
 const GifToFrames = () => {
     const [ frames, setFrames ] = useState([]);
@@ -53,6 +54,58 @@ const GifToFrames = () => {
         setFrames(gifFrames);
 
         createGifUrl(file);
+    };
+
+    const downloadAllFrames = async () => {
+        if (!frames.length) return;
+
+        const zip = new JSZip();
+
+        // Obtener el nombre original del GIF
+        const input = document.querySelector('input[type="file"]');
+        const originalName = input?.files?.[0]?.name || 'gif';
+
+        // Eliminar la extensión .gif
+        const gifName = originalName.replace(/\.gif$/i, '');
+
+        frames.forEach((frame, index) => {
+            // Convertir Data URL a Blob
+            const base64 = frame.split(',')[1];
+            const binary = atob(base64);
+
+            const bytes = new Uint8Array(binary.length);
+
+            for (let i = 0; i < binary.length; i++) {
+                bytes[i] = binary.charCodeAt(i);
+            }
+
+            const blob = new Blob([bytes], {
+                type: 'image/png'
+            });
+
+            // Nombre: archivo-001.png, archivo-002.png...
+            const frameNumber = String(index + 1).padStart(3, '0');
+
+            zip.file(`${gifName}-${frameNumber}.png`, blob);
+        });
+
+        // Generar ZIP
+        const content = await zip.generateAsync({
+            type: 'blob'
+        });
+
+        // Descargar
+        const url = URL.createObjectURL(content);
+
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `${gifName}-frames.zip`;
+
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+
+        URL.revokeObjectURL(url);
     };
     
     return (
@@ -118,7 +171,12 @@ const GifToFrames = () => {
 
                         <div className="extraction-footer">
                             <p>Se han extraído {frames.length} fotogramas de tu animación.</p>
-                            <button className="download-button">↓ Descargar todo (en proceso)</button>
+                            <button
+                                className="download-button"
+                                onClick={downloadAllFrames}
+                            >
+                                ↓ Descargar todo (.ZIP)
+                            </button>
                         </div>
                     </div>
                 }
