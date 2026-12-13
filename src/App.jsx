@@ -1,29 +1,38 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
-import { useState } from 'react'
+
 import Navbar from './components/Navbar';
-import HomePage from './pages/HomePage'
-import VideoToGif from './pages/VideoToGif'
+import HomePage from './pages/HomePage';
 import FramesToGif from './pages/FramesToGif';
 import GifToFrames from './pages/GifToFrames';
+{/*import VideoToGif from './pages/VideoToGif';
+import GifToVideo from './pages/GifToVideo';*/}
 import NotFoundPage from './pages/NotFoundPage';
-import './App.css'
+
+import './App.css';
 
 function App() {
   return (
-    <>
-      <BrowserRouter>
-        <Navbar/>
+    <BrowserRouter>
+      <Navbar />
+
+      <main>
         <Routes>
-          <Route path='/' element={<HomePage/>}/>
-          <Route path='/video-to-gif' element={<VideoToGif/>}/>
-          <Route path='/frames-to-gif' element={<FramesToGif/>}/>
-          <Route path='/gif-to-frames' element={<GifToFrames/>}/>
-          <Route path='*' element={<NotFoundPage/>}/>
+          <Route path="/" element={<HomePage />} />
+
+          {/*<Route path="/video-to-gif" element={<VideoToGif />} />*/}
+          <Route path="/frames-to-gif" element={<FramesToGif />} />
+          <Route path="/gif-to-frames" element={<GifToFrames />} />
+          {/*<Route path="/gif-to-video" element={<GifToVideo />} />*/}
+
+          <Route path="*" element={<NotFoundPage />} />
         </Routes>
-        {/* Footer */}
-      </BrowserRouter>
-    </>
-  )
+      </main>
+
+      <footer className="footer">
+        <p>© 2026 GifStudio. Herramientas para tus GIFs.</p>
+      </footer>
+    </BrowserRouter>
+  );
 }
 
-export default App
+export default App;
