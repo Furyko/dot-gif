@@ -4,8 +4,8 @@ import Navbar from './components/Navbar';
 import HomePage from './pages/HomePage';
 import FramesToGif from './pages/FramesToGif';
 import GifToFrames from './pages/GifToFrames';
-{/*import VideoToGif from './pages/VideoToGif';
-import GifToVideo from './pages/GifToVideo';*/}
+import VideoToGif from './pages/VideoToGif';
+{/*import GifToVideo from './pages/GifToVideo';*/}
 import NotFoundPage from './pages/NotFoundPage';
 
 import './App.css';
@@ -19,7 +19,7 @@ function App() {
         <Routes>
           <Route path="/" element={<HomePage />} />
 
-          {/*<Route path="/video-to-gif" element={<VideoToGif />} />*/}
+          <Route path="/video-to-gif" element={<VideoToGif />} />
           <Route path="/frames-to-gif" element={<FramesToGif />} />
           <Route path="/gif-to-frames" element={<GifToFrames />} />
           {/*<Route path="/gif-to-video" element={<GifToVideo />} />*/}
