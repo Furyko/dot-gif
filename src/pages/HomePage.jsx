@@ -76,33 +76,21 @@ const HomePage = () => {
                 <div className="hero-visual">
 
                     <div className="visual-decoration decoration-one"></div>
-                    <div className="visual-decoration decoration-two"></div>
 
-                    <div className="visual-card visual-card-main">
-                        <div className="visual-card-top">
-                            <span className="visual-dot"></span>
-                            <span>ANIMATION STUDIO</span>
-                            <span>•••</span>
+                    <div className="hero-gif-stack">
+
+                        <div className="hero-gif-card hero-gif-back">
+                            <img src="/gifs/hero-3.gif" alt="Animación creativa" />
                         </div>
 
-                        <div className="visual-preview">
-                            <div className="preview-shape shape-one"></div>
-                            <div className="preview-shape shape-two"></div>
-                            <div className="preview-shape shape-three"></div>
+                        <div className="hero-gif-card hero-gif-middle">
+                            <img src="/gifs/hero-2.gif" alt="GIF animado" />
                         </div>
 
-                        <div className="visual-card-bottom">
-                            <span>Creating something amazing</span>
-                            <span className="preview-play">▶</span>
+                        <div className="hero-gif-card hero-gif-front">
+                            <img src="/gifs/hero-1.gif" alt="Animación destacada" />
                         </div>
-                    </div>
 
-                    <div className="floating-tag tag-top">
-                        <span>✦</span> GIF CREATOR
-                    </div>
-
-                    <div className="floating-tag tag-bottom">
-                        <span>↗</span> FRAME BY FRAME
                     </div>
 
                 </div>

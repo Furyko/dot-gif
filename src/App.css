@@ -290,102 +290,59 @@ main {
    HERO VISUAL
 ========================= */
 
-.hero-visual {
-    height: 350px;
+.hero-gif-stack {
     position: relative;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.visual-card {
-    width: 330px;
-    height: 260px;
-    padding: 17px;
-    border-radius: 17px;
-    background: white;
-    box-shadow: 0 25px 70px rgba(75, 54, 34, 0.12);
-    position: relative;
+    width: 390px;
+    height: 310px;
     z-index: 2;
-    transform: rotate(-4deg);
 }
 
-.visual-card-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    font-size: 9px;
-    font-weight: 800;
-    color: #b5afa5;
-    letter-spacing: 1px;
-}
-
-.visual-dot {
-    width: 8px;
-    height: 8px;
-    background: #e6b06a;
-    border-radius: 50%;
-}
-
-.visual-preview {
-    height: 165px;
-    margin-top: 16px;
-    border-radius: 10px;
-    background: linear-gradient(135deg, #fff8e0, #faf3e5);
-    position: relative;
+/* TARJETAS */
+.hero-gif-card {
+    position: absolute;
+    width: 230px;
+    height: 170px;
+    padding: 8px;
+    background: var(--surface);
+    border: 1px solid var(--border-light);
+    border-radius: 15px;
+    box-shadow: 0 15px 35px var(--shadow);
     overflow: hidden;
 }
 
-.preview-shape {
-    position: absolute;
-    border-radius: 50%;
+.hero-gif-card img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 9px;
 }
 
-.shape-one {
-    width: 105px;
-    height: 105px;
-    background: #e9b579;
-    top: 25px;
-    left: 42px;
-    animation: float 4s ease-in-out infinite;
+/* ARRIBA */
+.hero-gif-back {
+    top: 0;
+    left: 80px;
+    z-index: 1;
+    transform: rotate(5deg);
 }
 
-.shape-two {
-    width: 75px;
-    height: 75px;
-    background: #f3c5a7;
-    top: 60px;
-    right: 45px;
-    animation: float 4s ease-in-out infinite reverse;
+/* ABAJO IZQUIERDA */
+.hero-gif-middle {
+    bottom: 0;
+    left: 0;
+    z-index: 2;
+    transform: rotate(-6deg);
 }
 
-.shape-three {
-    width: 48px;
-    height: 48px;
-    background: #f1d9a5;
-    top: 12px;
-    right: 90px;
+/* ABAJO DERECHA */
+.hero-gif-front {
+    bottom: 0;
+    right: 0;
+    z-index: 3;
+    transform: rotate(5deg);
 }
 
-.visual-card-bottom {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding-top: 13px;
-    color: #a39d93;
-    font-size: 10px;
-    font-weight: 600;
-}
-
-.preview-play {
-    background: #fff7e8;
-    color: var(--primary);
-    width: 25px;
-    height: 25px;
-    border-radius: 50%;
-    display: grid;
-    place-items: center;
-}
+/* BACKGROUND DECORATIONS */
 
 .visual-decoration {
     position: absolute;
@@ -394,31 +351,25 @@ main {
 }
 
 .decoration-one {
-    width: 220px;
-    height: 220px;
-    background: #fff4e8;
-    right: 15px;
-    top: 20px;
+    width: 240px;
+    height: 240px;
+    background: var(--primary-soft);
+    right: 10px;
+    top: 10px;
 }
 
-.decoration-two {
-    width: 100px;
-    height: 100px;
-    background: #f9e8f5;
-    left: 15px;
-    bottom: 15px;
-}
+/* FLOATING TAGS */
 
 .floating-tag {
     position: absolute;
-    z-index: 3;
-    background: white;
+    z-index: 5;
+    background: var(--surface);
     padding: 13px 17px;
     border-radius: 10px;
     font-size: 10px;
     font-weight: 800;
     letter-spacing: .5px;
-    box-shadow: 0 8px 25px rgba(45, 34, 75, .1);
+    box-shadow: 0 8px 25px var(--shadow);
 }
 
 .floating-tag span {
@@ -427,13 +378,34 @@ main {
 }
 
 .tag-top {
-    top: 37px;
-    right: 5px;
+    top: 25px;
+    right: 0;
 }
 
 .tag-bottom {
-    bottom: 33px;
+    bottom: 20px;
     left: 0;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+    .hero-visual {
+        height: 330px;
+        transform: scale(.9);
+        transform-origin: center;
+    }
+
+    .hero-gif-stack {
+        transform: scale(.9);
+    }
+}
+
+@media (max-width: 380px) {
+    .hero-visual {
+        transform: scale(.78);
+        margin: -20px 0;
+    }
 }
 
 /* =========================
