@@ -30,7 +30,7 @@ const NotFoundPage = () => {
                 </Link>
 
                 <span className="not-found-footer">
-                    GIFSTUDIO · HERRAMIENTAS MULTIMEDIA
+                    DOTGIF · HERRAMIENTAS MULTIMEDIA
                 </span>
 
             </div>

@@ -49,8 +49,8 @@ const HomePage = () => {
                     </span>
 
                     <h1>
-                        Dale vida a tus
-                        <span> ideas en movimiento.</span>
+                        Tus GIFs nunca dejan de 
+                        <span> moverse</span>
                     </h1>
 
                     <p className="hero-description">

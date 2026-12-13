@@ -10,7 +10,7 @@ const FramesToGif = () => {
     const [delay, setDelay] = useState(1000);
     const [hSize, setHSize] = useState(400);
     const [vSize, setVSize] = useState(400);
-    const [fileName, setFileName] = useState('gif-dot-handler-anim');
+    const [fileName, setFileName] = useState('dot-gif');
 
     // Crear un nuevo objeto GIF
     const workerBlob = new Blob([GifWorker], {
@@ -251,7 +251,7 @@ const FramesToGif = () => {
                                 </label>
                             </div>
 
-                            <a className="download-button" href={ gifURL } download={(fileName != '' ? fileName : 'gif-dot-handler-anim')}>
+                            <a className="download-button" href={ gifURL } download={(fileName != '' ? fileName : 'dot-gif')}>
                                 <span>↓</span>
                                 Descargar GIF
                             </a>
