@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { fetchFile } from '@ffmpeg/util';
 import { useFFmpeg } from '../utilities/useFFmpeg';
 import './GifToVideo.css';
+import Dropzone from '../components/Dropzone';
 
 const GifToVideo = () => {
     const { ffmpeg, ready, loading, error: loadError } = useFFmpeg();
@@ -104,17 +105,14 @@ const GifToVideo = () => {
                         </div>
                     ) : (
                         <>
-                            <div className="upload-area">
-                                <div className="upload-icon">↑</div>
-                                <h3>Selecciona tu GIF</h3>
-                                <p>Elige una animación GIF desde tu dispositivo.</p>
-                                <input
-                                    type="file"
-                                    accept="image/gif,.gif"
-                                    onChange={handleGifUpload}
-                                    disabled={!ready}
-                                />
-                            </div>
+                            <Dropzone
+                                accept="image/gif,.gif"
+                                onFiles={(files) => handleGifUpload({
+                                    target: { files }
+                                })}
+                                title="Selecciona tu GIF"
+                                description="Arrastra una animación GIF para convertirla a MP4"
+                            />
 
                             {gifFilePath && (
                                 <div className="gif-video-workspace">

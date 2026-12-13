@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import GIF from 'gif.js';
 import GifWorker from '../utilities/gif.worker.js';
 import './FramesToGif.css'
+import Dropzone from '../components/Dropzone';
 
 const FramesToGif = () => {
     const [previewImages, setPreviewImages] = useState([]);
@@ -176,12 +177,15 @@ const FramesToGif = () => {
                         <span className="frames-counter">{imagenes.length} imágenes</span>
                     </div>
 
-                    <div className="upload-area">
-                        <div className="upload-icon">↑</div>
-                        <h3>Agrega tus imágenes</h3>
-                        <p>Selecciona las imágenes que quieres convertir en GIF.</p>
-                        <input type="file" multiple onChange={ handleImageUpload } />
-                    </div>
+                    <Dropzone
+                        accept="image/*"
+                        multiple={true}
+                        onFiles={(files) => handleImageUpload({
+                            target: { files }
+                        })}
+                        title="Agrega tus imágenes"
+                        description="Arrastra las imágenes que quieras convertir en GIF"
+                    />
 
                     {
                         previewImages &&

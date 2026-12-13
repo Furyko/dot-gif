@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { GifReader } from 'omggif';
 import './GifToFrames.css';
+import Dropzone from '../components/Dropzone';
 
 const GifToFrames = () => {
     const [ frames, setFrames ] = useState([]);
@@ -45,14 +46,12 @@ const GifToFrames = () => {
         return canvas.toDataURL('image/gif');
     };
 
-    const handleGifUpload = async (event) => {
-        const file = event.target.files[0];
+    const handleGifUpload = async (file) => {
         if (!file) return;
-    
-        const gifFrames = await loadGifFrameList(file);
-        setFrames(gifFrames)
 
-        console.log(file)
+        const gifFrames = await loadGifFrameList(file);
+        setFrames(gifFrames);
+
         createGifUrl(file);
     };
     
@@ -74,12 +73,12 @@ const GifToFrames = () => {
                         </div>
                     </div>
 
-                    <div className="upload-area">
-                        <div className="upload-icon">↑</div>
-                        <h3>Selecciona tu GIF</h3>
-                        <p>Carga un archivo GIF para comenzar la extracción.</p>
-                        <input type="file" accept=".gif" onChange={handleGifUpload} />
-                    </div>
+                    <Dropzone
+                        accept="image/gif,.gif"
+                        onFiles={(files) => handleGifUpload(files[0])}
+                        title="Selecciona tu GIF"
+                        description="Arrastra tu GIF aquí o haz clic para buscarlo"
+                    />
 
                     { gifUrl &&
                         <div className="gif-source-preview">
