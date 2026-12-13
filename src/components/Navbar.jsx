@@ -14,7 +14,7 @@ const Navbar = () => {
                     <span className="logo-icon">
                         <i className="logo-symbol">G</i>
                     </span>
-                    <span>Gif<span className="logo-accent">Studio</span></span>
+                    <span>Dot<span className="logo-accent">Gif</span></span>
                 </NavLink>
 
                 <button

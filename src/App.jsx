@@ -29,7 +29,7 @@ function App() {
       </main>
 
       <footer className="footer">
-        <p>© 2026 GifStudio. Herramientas para tus GIFs.</p>
+        <p>© 2026 DotGif. Herramientas para tus GIFs.</p>
       </footer>
     </BrowserRouter>
   );
