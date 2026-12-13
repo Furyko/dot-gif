@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { GifReader } from 'omggif';
+import './GifToFrames.css';
 
 const GifToFrames = () => {
     const [ frames, setFrames ] = useState([]);
@@ -55,34 +56,78 @@ const GifToFrames = () => {
         createGifUrl(file);
     };
     
-
     return (
-        <div>
-            <h1 className="text-3xl font-bold underline">
-                Gif To Frames
-            </h1>
-            <h1>Extract Frames from GIF</h1>
-            <input type="file" accept=".gif" onChange={handleGifUpload} />
-            <div className="flex justify-center">
-                { gifUrl &&
-                    <div className="flex" style={{ flexDirection:'column' }}>
-                        <img className="h-96" src={(isPreviewAnimated ? gifUrl : frames[0])}/>
-                        <input type="checkbox" onChange={() => setIsPreviewAnimated(!isPreviewAnimated)}/>
+        <div className="editor-page">
+            <section className="editor-header">
+                <span className="editor-eyebrow">EXTRACTOR DE FOTOGRAMAS</span>
+                <h1>GIF <span>a imágenes</span></h1>
+                <p>Extrae cada fotograma de una animación y visualízalos individualmente.</p>
+            </section>
+
+            <section className="editor-workspace">
+
+                <div className="editor-panel">
+                    <div className="panel-heading">
+                        <div>
+                            <h2>Archivo GIF</h2>
+                            <p>Selecciona una animación para extraer sus fotogramas.</p>
+                        </div>
                     </div>
-                }
+
+                    <div className="upload-area">
+                        <div className="upload-icon">↑</div>
+                        <h3>Selecciona tu GIF</h3>
+                        <p>Carga un archivo GIF para comenzar la extracción.</p>
+                        <input type="file" accept=".gif" onChange={handleGifUpload} />
+                    </div>
+
+                    { gifUrl &&
+                        <div className="gif-source-preview">
+                            <div className="source-preview-image">
+                                <img className="source-gif-image" src={(isPreviewAnimated ? gifUrl : frames[0])}/>
+                            </div>
+
+                            <label className="animation-toggle">
+                                <input type="checkbox" checked={isPreviewAnimated} onChange={() => setIsPreviewAnimated(!isPreviewAnimated)}/>
+                                <span className="toggle-slider"></span>
+                                <span>Reproducir animación original</span>
+                            </label>
+                        </div>
+                    }
+                </div>
+
                 { frames.length > 0 &&
-                    <div  className="flex" style={{ flexDirection:'column' }}>
-                        <div className="flex" style={{ flexWrap:'wrap', overflow:'scroll', width:'38rem', height:'30rem' }}>
+                    <div className="editor-panel extracted-panel">
+                        <div className="panel-heading">
+                            <div>
+                                <h2>Fotogramas extraídos</h2>
+                                <p>Estos son los fotogramas individuales de tu GIF.</p>
+                            </div>
+                            <span className="frames-counter">{frames.length} frames</span>
+                        </div>
+
+                        <div className="extracted-frames-grid">
                             { frames.map((frame, index) => (
-                                <img className="m-2" key={index} src={`${frame}`} alt={`Frame ${index + 1}`} style={{ width:'10rem' }} />
+                                <div className="extracted-frame-item" key={index}>
+                                    <div className="extracted-frame-image">
+                                        <img key={index} src={`${frame}`} alt={`Frame ${index + 1}`} />
+                                    </div>
+                                    <span>Fotograma {String(index + 1).padStart(2, '0')}</span>
+                                </div>
                             ))}
                         </div>
-                        <button>Descargar todo (en proceso)</button>
+
+                        <div className="extraction-footer">
+                            <p>Se han extraído {frames.length} fotogramas de tu animación.</p>
+                            <button className="download-button">↓ Descargar todo (en proceso)</button>
+                        </div>
                     </div>
                 }
-            </div>
+
+            </section>
         </div>
     );
+
 };
 
 export default GifToFrames

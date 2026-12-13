@@ -1,0 +1,206 @@
+/* =========================
+   GIF SOURCE PREVIEW
+========================= */
+
+.gif-source-preview {
+    margin-top: 25px;
+    padding-top: 23px;
+    border-top: 1px solid #efedf2;
+}
+
+.source-preview-image {
+    min-height: 230px;
+    padding: 20px;
+    background-color: #f7f6f9;
+    background-image:
+        linear-gradient(45deg, #eae8ee 25%, transparent 25%),
+        linear-gradient(-45deg, #eae8ee 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #eae8ee 75%),
+        linear-gradient(-45deg, transparent 75%, #eae8ee 75%);
+    background-size: 20px 20px;
+    background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.source-gif-image {
+    max-width: 100%;
+    max-height: 350px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+}
+
+.animation-toggle {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-top: 18px;
+    color: #777381;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    width: fit-content;
+}
+
+.animation-toggle input {
+    display: none;
+}
+
+.toggle-slider {
+    width: 38px;
+    height: 21px;
+    background: #dedbe4;
+    border-radius: 20px;
+    position: relative;
+    transition: .2s;
+}
+
+.toggle-slider::after {
+    content: '';
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: white;
+    top: 3px;
+    left: 3px;
+    transition: .2s;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .15);
+}
+
+.animation-toggle input:checked + .toggle-slider {
+    background: #7856d9;
+}
+
+.animation-toggle input:checked + .toggle-slider::after {
+    transform: translateX(17px);
+}
+
+/* =========================
+   EXTRACTED FRAMES
+========================= */
+
+.extracted-panel {
+    overflow: hidden;
+}
+
+.extracted-frames-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+    gap: 15px;
+    max-height: 520px;
+    overflow-y: auto;
+    padding: 3px 5px 10px 3px;
+}
+
+.extracted-frames-grid::-webkit-scrollbar {
+    width: 6px;
+}
+
+.extracted-frames-grid::-webkit-scrollbar-track {
+    background: #f5f3f8;
+    border-radius: 10px;
+}
+
+.extracted-frames-grid::-webkit-scrollbar-thumb {
+    background: #d5cde5;
+    border-radius: 10px;
+}
+
+.extracted-frame-item {
+    min-width: 0;
+    padding: 9px;
+    background: white;
+    border: 1px solid #efedf2;
+    border-radius: 10px;
+    transition: .2s;
+}
+
+.extracted-frame-item:hover {
+    border-color: #d8cdf5;
+    box-shadow: 0 5px 15px rgba(43, 35, 67, .06);
+    transform: translateY(-2px);
+}
+
+.extracted-frame-image {
+    width: 100%;
+    height: 125px;
+    border-radius: 7px;
+    background-color: #f4f2f7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.extracted-frame-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.extracted-frame-item > span {
+    display: block;
+    margin-top: 10px;
+    text-align: center;
+    color: #777381;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+/* =========================
+   EXTRACTION FOOTER
+========================= */
+
+.extraction-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    border-top: 1px solid #efedf2;
+    margin-top: 20px;
+    padding-top: 20px;
+}
+
+.extraction-footer p {
+    color: #85818f;
+    font-size: 12px;
+}
+
+.extraction-footer .download-button {
+    margin-top: 0;
+    flex-shrink: 0;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 700px) {
+    .extracted-frames-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .extraction-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .extraction-footer .download-button {
+        width: 100%;
+    }
+}
+
+@media (max-width: 420px) {
+    .extracted-frames-grid {
+        gap: 9px;
+    }
+
+    .extracted-frame-image {
+        height: 105px;
+    }
+}

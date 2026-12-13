@@ -158,48 +158,111 @@ const FramesToGif = () => {
     };
 
     return (
-        <>
-            <h1 className="text-3xl font-bold underline">
-                Frames to Gif
-            </h1>
-            {
-                previewImages &&
-                <div>
-                    <ul>
-                        <li className="flex justify-center">
-                            { previewImages.map((img, key) => 
-                                <div className="overflow-hidden" key={key}>
-                                    <img className="h-60 p-2" src={img}/>
-                                    <div className="flex justify-center">
-                                        <button className="text-white bg-gray-800 hover:bg-gray-900 focus:outline-none focus:ring-4 focus:ring-gray-300 font-medium rounded-lg text-sm px-5 py-2.5 me-2 mb-2 dark:bg-gray-800 dark:hover:bg-gray-700 dark:focus:ring-gray-700 dark:border-gray-700" onClick={() => moveToLeft(key)}>{'<'}</button>
-                                        <button className="text-white bg-gray-800 hover:bg-gray-900 focus:outline-none focus:ring-4 focus:ring-gray-300 font-medium rounded-lg text-sm px-5 py-2.5 me-2 mb-2 dark:bg-gray-800 dark:hover:bg-gray-700 dark:focus:ring-gray-700 dark:border-gray-700" onClick={() => deleteFile(key)}>X</button>
-                                        <button className="rounded-lg border-2 border-transparent py-2.5 px-5 text-base font-medium bg-neutral-900 cursor-pointer transition " onClick={() => moveToRight(key)}>{'>'}</button>
-                                    </div>
+        <div className="editor-page">
+            <section className="editor-header">
+                <span className="editor-eyebrow">CREADOR DE ANIMACIONES</span>
+                <h1>Imágenes <span>a GIF</span></h1>
+                <p>Combina tus imágenes, organiza los fotogramas y crea tu propia animación.</p>
+            </section>
+
+            <section className="editor-workspace">
+
+                <div className="editor-panel">
+                    <div className="panel-heading">
+                        <div>
+                            <h2>Fotogramas</h2>
+                            <p>Organiza las imágenes de tu animación.</p>
+                        </div>
+                        <span className="frames-counter">{imagenes.length} imágenes</span>
+                    </div>
+
+                    <div className="upload-area">
+                        <div className="upload-icon">↑</div>
+                        <h3>Agrega tus imágenes</h3>
+                        <p>Selecciona las imágenes que quieres convertir en GIF.</p>
+                        <input type="file" multiple onChange={ handleImageUpload } />
+                    </div>
+
+                    {
+                        previewImages &&
+                        <div className="frames-list">
+                            { previewImages.length > 0 &&
+                                <div className="frames-list-heading">
+                                    <span>Tus imágenes</span>
+                                    <span>Arrastra el orden usando los controles</span>
                                 </div>
-                            )}
-                        </li>
-                    </ul>
+                            }
+
+                            <div className="frames-grid">
+                                { previewImages.map((img, key) => 
+                                    <div className="frame-item" key={key}>
+                                        <div className="frame-image-container">
+                                            <img className="frame-image" src={img}/>
+                                            <span className="frame-index">{String(key + 1).padStart(2, '0')}</span>
+                                        </div>
+                                        <div className="frame-controls">
+                                            <button className="frame-control-button" onClick={() => moveToLeft(key)}>{'←'}</button>
+                                            <button className="frame-control-button delete" onClick={() => deleteFile(key)}>×</button>
+                                            <button className="frame-control-button" onClick={() => moveToRight(key)}>{'→'}</button>
+                                        </div>
+                                    </div>
+                                )}
+                            </div>
+                        </div>
+                    }
                 </div>
-            }
-            <input type="file" multiple onChange={ handleImageUpload } />
-            { gifURL && 
-                <div style={{display:"flex", justifyContent: "center"}}>
-                    <div style={{flexDirection:"column"}}>
-                        <img src={ gifURL } className="gif-preview" alt="GIF resultante" />
-                    </div>
-                    <div style={{display:"flex",flexDirection:"column"}}>
-                        <input type="number" placeholder="Delay" value={delay} onChange={updateDelay}/>
-                        <input type="number" placeholder="Alto" value={vSize} onChange={updateVSize}/>
-                        <input type="number" placeholder="Ancho" value={hSize} onChange={updateHSize}/>
-                        <input type="text" placeholder="Nombre del archivo" value={fileName} onChange={updateFileName}/>
-                        <a href={ gifURL } download={(fileName != '' ? fileName : 'gif-dot-handler-anim')}>
-                            Descargar GIF
-                        </a>
-                    </div>
-                </div> 
-            }
-        </>
+
+                { gifURL && 
+                    <div className="editor-panel result-panel">
+                        <div className="panel-heading">
+                            <div>
+                                <h2>Resultado</h2>
+                                <p>Tu animación está lista para descargar.</p>
+                            </div>
+                            <span className="result-status">GIF GENERADO</span>
+                        </div>
+
+                        <div className="gif-preview-container">
+                            <img src={ gifURL } className="gif-preview" alt="GIF resultante" />
+                        </div>
+
+                        <div className="gif-settings">
+                            <h3>Configuración de exportación</h3>
+
+                            <div className="settings-grid">
+                                <label className="setting-field">
+                                    <span>Duración entre frames (ms)</span>
+                                    <input type="number" placeholder="Delay" value={delay} onChange={updateDelay}/>
+                                </label>
+
+                                <label className="setting-field">
+                                    <span>Alto (px)</span>
+                                    <input type="number" placeholder="Alto" value={vSize} onChange={updateVSize}/>
+                                </label>
+
+                                <label className="setting-field">
+                                    <span>Ancho (px)</span>
+                                    <input type="number" placeholder="Ancho" value={hSize} onChange={updateHSize}/>
+                                </label>
+
+                                <label className="setting-field full-width">
+                                    <span>Nombre del archivo</span>
+                                    <input type="text" placeholder="Nombre del archivo" value={fileName} onChange={updateFileName}/>
+                                </label>
+                            </div>
+
+                            <a className="download-button" href={ gifURL } download={(fileName != '' ? fileName : 'gif-dot-handler-anim')}>
+                                <span>↓</span>
+                                Descargar GIF
+                            </a>
+                        </div>
+                    </div> 
+                }
+
+            </section>
+        </div>
     )
+
 }
 
 export default FramesToGif
